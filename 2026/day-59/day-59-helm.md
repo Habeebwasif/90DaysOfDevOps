@@ -26,7 +26,7 @@ helm version
 helm env
 ```
 
-![Helm install, version and env](img1.png)
+![Helm install, version and env](images/img1.png)
 
 **Verify: What version of Helm is installed?**
 > Helm **v3.22.1** (it was already the latest).
@@ -42,9 +42,9 @@ helm search repo nginx
 helm search repo bitnami | wc -l
 ```
 
-![Add repo, update and search nginx](img2.png)
+![Add repo, update and search nginx](images/img2.png)
 
-![Count of Bitnami charts](img3.png)
+![Count of Bitnami charts](images/img3.png)
 
 **Verify: How many charts does Bitnami have?**
 > `wc -l` printed **145**. One of those lines is the table header, so Bitnami has about **144 charts**.
@@ -61,9 +61,9 @@ helm status my-nginx
 helm get manifest my-nginx
 ```
 
-![helm install my-nginx](img4.png)
+![helm install my-nginx](images/img4.png)
 
-![kubectl get all](img5.png)
+![kubectl get all](images/img5.png)
 
 One command created the Deployment, ReplicaSet, Pod and Service. I did not have to write any YAML.
 
@@ -89,7 +89,7 @@ This lists every setting I can change and its default value.
 helm install nginx-set bitnami/nginx --set replicaCount=3 --set service.type=NodePort
 ```
 
-![helm install nginx-set](img6.png)
+![helm install nginx-set](images/img6.png)
 
 ### Step 3 and 4: Use a values file
 
@@ -99,7 +99,7 @@ I created `custom-values.yml` and installed another release with it:
 helm install nginx-values bitnami/nginx -f custom-values.yml
 ```
 
-![helm install nginx-values](img7.png)
+![helm install nginx-values](images/img7.png)
 
 ### Step 5: Check the overrides
 
@@ -109,7 +109,7 @@ helm get values nginx-values
 kubectl get deploy,svc
 ```
 
-![helm get values and kubectl get deploy,svc](img8.png)
+![helm get values and kubectl get deploy,svc](images/img8.png)
 
 **Verify: Does the values file release have the correct replicas and service type?**
 > Yes. `nginx-values` shows **3/3 replicas** and its Service type is **NodePort**. `nginx-set` shows the same result, so both ways of customizing work.
@@ -149,9 +149,9 @@ helm rollback my-nginx 1
 helm history my-nginx
 ```
 
-![helm upgrade my-nginx](img9.png)
+![helm upgrade my-nginx](images/img9.png)
 
-![helm history, rollback, history again](img10.png)
+![helm history, rollback, history again](images/img10.png)
 
 - Before the rollback there were 2 revisions: 1 (install) and 2 (upgrade to 5 replicas).
 - After `helm rollback my-nginx 1` Helm created a **new revision 3** described as "Rollback to 1". It did not erase revision 2, so the full history is kept.
@@ -174,7 +174,7 @@ ls
 cat templates/deployment.yaml
 ```
 
-![helm create and viewing the deployment template](img11.png)
+![helm create and viewing the deployment template](images/img11.png)
 
 ### Edit values.yaml
 
@@ -186,7 +186,7 @@ I edited `values.yaml` and set `replicaCount` to 3 and the image to `nginx:1.25`
 helm lint my-app
 ```
 
-![helm lint](img12.png)
+![helm lint](images/img12.png)
 
 Result: `1 chart(s) linted, 0 chart(s) failed`.
 
@@ -207,7 +207,7 @@ helm upgrade my-release ./my-app --set replicaCount=5
 kubectl get deploy
 ```
 
-![Install and upgrade my-release](img13.png)
+![Install and upgrade my-release](images/img13.png)
 
 **Verify: After installing, 3 replicas? After upgrading, 5?**
 > Yes. After the install `my-release-my-app` showed **3/3**. After the upgrade it showed **5/5**.
@@ -259,7 +259,7 @@ helm uninstall nginx-values
 helm list
 ```
 
-![Uninstall all releases](img14.png)
+![Uninstall all releases](images/img14.png)
 
 **Verify: Does `helm list` show zero releases?**
 Yes. `helm list` shows only the table header, so there are **zero releases**.
