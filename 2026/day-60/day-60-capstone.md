@@ -6,7 +6,7 @@
 1. Create a `capstone` namespace
 2. Set it as your default: `kubectl config set-context --current --namespace=capstone`
 
-[Namespace.yml](Wordpress/manifests/01-namespace.yml)
+[Namespace.yml](manifests/01-namespace.yml)
 
 [snapshot](images/img1.png)
 
@@ -22,11 +22,11 @@
    - A `volumeClaimTemplates` section requesting 1Gi of storage, mounted at `/var/lib/mysql`
 4. Verify MySQL works: `kubectl exec -it mysql-0 -- mysql -u <user> -p<password> -e "SHOW DATABASES;"`
 
-[Secrets.yml](Wordpress/manifests/02-secrets.yml)
+[Secrets.yml](manifests/02-secrets.yml)
 
-[Headless-Service.yml](Wordpress/manifests/03-headless-svc.yml)
+[Headless-Service.yml](manifests/03-headless-svc.yml)
 
-[Stateful-set.yml](Wordpress/manifests/04-stateful-set.yml)
+[Stateful-set.yml](manifests/04-stateful-set.yml)
 
 **Verify:** Can you see the `wordpress` database?
 
@@ -47,9 +47,9 @@
    - Has a liveness probe and readiness probe on `/wp-login.php` port 80
 3. Wait until both pods show `1/1 Running`
 
-[Configmap.yml](Wordpress/manifests/05-configmap.yml)
+[Configmap.yml](manifests/05-configmap.yml)
 
-[Deployment.yml](Wordpress/manifests/06-deployment.yml)
+[Deployment.yml](manifests/06-deployment.yml)
 
 **Verify:** Are both WordPress pods running and ready?
 
@@ -66,7 +66,7 @@
    - Kind: `kubectl port-forward svc/wordpress 8080:80 -n capstone`
 3. Complete the setup wizard and create a blog post
 
-[NodePort.yml](Wordpress/manifests/07-service.yml)
+[NodePort.yml](manifests/07-service.yml)
 
 **Verify:** Can you see the WordPress setup page?
 
@@ -94,7 +94,7 @@
 2. Apply and check: `kubectl get hpa -n capstone`
 3. Run `kubectl get all -n capstone` for the complete picture
 
-[HPA.yml](Wordpress/manifests/08-hpa.yml)
+[HPA.yml](manifests/08-hpa.yml)
 
 **Verify:** Does the HPA show correct min/max and target?
 
