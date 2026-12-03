@@ -32,9 +32,9 @@
 
 > Yes, there is a `wordpress` database.
 
-[snapshot](images/img2.png)
+![snapshot](images/img2.png)
 
-[snapshot](images/img3.png)
+![snapshot](images/img3.png)
 
 ---
 
@@ -55,7 +55,7 @@
 
 > Both `WordPress` pods are ready and running.
 
-[snapshot](images/img4.png)
+![snapshot](images/img4.png)
 
 ---
 
@@ -70,7 +70,7 @@
 
 **Verify:** Can you see the WordPress setup page?
 
-[snapshot](images/img5.png)
+![snapshot](images/img5.png)
 
 ---
 
@@ -83,9 +83,9 @@
 
 > Yes, blog post was still there after deleting both pods.
 
-[snapshot](images/img6.png)
+![snapshot](images/img6.png)
 
-[snapshot](images/img7.png)
+![snapshot](images/img7.png)
 
 ---
 
@@ -100,18 +100,18 @@
 
 > Yes.
 
-[snapshot](images/img8.png)
+![snapshot](images/img8.png)
 
 ---
 
 ### Task 7: (Bonus) Compare with Helm (Day 59)
 1. Install WordPress using `helm install wp-helm bitnami/wordpress` in a separate namespace
 
-[snapshot](images/img9.png)
+![snapshot](images/img9.png)
 
 2. Compare: how many resources did each approach create? Which gives more control?
 
-[snapshot](images/img10.png)
+![snapshot](images/img10.png)
 
 > Both approaches created 8 objects in kubectl get all: my manual stack had 3 pods, 2 services, 1 deployment, 1 replicaset and 1 statefulset, and Helm had 2 pods, 3 services, 1 deployment, 1 replicaset and 1 statefulset. Helm added extra resources I did not define, such as a LoadBalancer service and a separate MariaDB service. Writing manifests by hand gives more control because I decided every setting, while Helm gives more speed but requires knowing the chart's values to customize it.
 
@@ -123,24 +123,22 @@
 3. Delete the namespace: `kubectl delete namespace capstone`
 4. Reset default: `kubectl config set-context --current --namespace=default`
 
-[snapshot](images/img11.png)
+![snapshot](images/img11.png)
 
 **Verify:** Did deleting the namespace remove everything?
 
 > Yes, resources no more found.
 
-[snapshot](images/img12.png)
-
+![snapshot](images/img12.png)
 
 ---
-
 
 ## Test results
 
 | Test | Action | Result |
 |---|---|---|
-| Self-healing (WordPress) | Deleted a WordPress pod | Recreated in __ seconds |
-| Self-healing (MySQL) | Deleted `mysql-0` | StatefulSet recreated it in __ seconds, same name and PVC |
+| Self-healing (WordPress) | Deleted a WordPress pod | Recreated in _4s_ seconds |
+| Self-healing (MySQL) | Deleted `mysql-0` | StatefulSet recreated it in _3s_ seconds, same name and PVC |
 | Persistence | Refreshed the site after both deletions | Blog post still present |
 | HPA | `kubectl get hpa` | min 2, max 10, target 50% |
 
