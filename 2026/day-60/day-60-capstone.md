@@ -8,7 +8,7 @@
 
 [Namespace.yml](manifests/01-namespace.yml)
 
-[snapshot](images/img1.png)
+![snapshot](images/img1.png)
 
 ---
 
