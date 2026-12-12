@@ -1,5 +1,7 @@
 # Day 61 -- Introduction to Terraform and Your First AWS Infrastructure
 
+### [Repository](https://github.com/Habeebwasif/Terraweek/blob/main/Day-1/main.tf)
+
 ### Task 1: Understand Infrastructure as Code
 Before touching the terminal, research and write short notes on:
 
