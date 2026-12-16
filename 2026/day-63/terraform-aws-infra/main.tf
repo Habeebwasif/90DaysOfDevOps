@@ -1,10 +1,23 @@
+# locals block for dynamic values
+
+locals {
+  name_prefix = "${var.project_name}-${var.environment}"
+  common_tags = {
+    Project     = var.project_name
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
+
+
 # VPC - private networkk
 
 resource "aws_vpc" "my_vpc" {
 
   cidr_block = var.vpc_cidr # "10.0.0.0/16"
-  tags = merge(var.extra_tags, {
-    Name = "${var.project_name}-${var.environment}-vpc"
+  enable_dns_hostnames = true
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-vpc"
   })
 }
 
@@ -16,8 +29,8 @@ resource "aws_subnet" "my_subnet" {
   vpc_id                  = aws_vpc.my_vpc.id
   map_public_ip_on_launch = true
   availability_zone       = data.aws_availability_zones.available.names[0]
-  tags = merge(var.extra_tags, {
-    Name = "${var.project_name}-${var.environment}-subnet"
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-subnet"
   })
 }
 
@@ -26,8 +39,8 @@ resource "aws_subnet" "my_subnet" {
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.my_vpc.id
 
-  tags = merge(var.extra_tags, {
-    Name = "${var.project_name}-${var.environment}-igw"
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-igw"
   })
 }
 
@@ -39,8 +52,8 @@ resource "aws_route_table" "rt" {
     cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.igw.id
   }
-  tags = merge(var.extra_tags, {
-    Name = "{var.project_name}-${var.environment}-rt"
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-rt"
   })
 }
 
@@ -76,8 +89,8 @@ resource "aws_security_group" "my_sg" {
     protocol    = "-1" # -1 is used for all protocolss
     to_port     = 0
   }
-  tags = merge(var.extra_tags, {
-    Name = "${var.project_name}-${var.environment}-sg"
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-sg"
   })
 }
 
@@ -85,7 +98,7 @@ resource "aws_security_group" "my_sg" {
 
 resource "aws_key_pair" "my_key_pair" {
 
-  key_name   = "terra-key"
+  key_name   = "${local.name_prefix}-key" # "terra-key"
   public_key = file("~/.ssh/terra-key.pub")
 
 }
@@ -127,13 +140,13 @@ data "aws_availability_zones" "available" {
 
 resource "aws_instance" "my-ec2" {
   ami                         = data.aws_ami.amazon_linux.id # "ami-00fec33ea4d5a5b0b" # ami replace "ami-0f5960456b81f5f88"
-  instance_type               = var.instance_type            # "t3.micro"
+  instance_type               = var.environment == "prod" ? "t3.small" : "t3.micro" #var.instance_type # "t3.micro"
   key_name                    = aws_key_pair.my_key_pair.key_name
   subnet_id                   = aws_subnet.my_subnet.id
   vpc_security_group_ids      = [aws_security_group.my_sg.id]
   associate_public_ip_address = true
-  tags = merge(var.extra_tags, {
-    Name = "${var.project_name}-${var.environment}-server"
+  tags = merge(local.common_tags, var.extra_tags, {
+    Name = "${local.name_prefix}-server"
   })
 }
 
@@ -141,11 +154,11 @@ resource "aws_instance" "my-ec2" {
 
 resource "aws_s3_bucket" "s3-bucket" {
 
-  bucket     = lower("${var.project_name}-${var.environment}-bucket")
+  bucket     = lower("${local.name_prefix}-bucket")
   depends_on = [aws_instance.my-ec2]
-  tags = merge(var.extra_tags, {
+  tags = merge(local.common_tags, var.extra_tags, {
 
-    Name = "${var.project_name}-${var.environment}-bucket"
+    Name = "${local.name_prefix}-bucket"
 
   })
 }
