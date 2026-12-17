@@ -147,7 +147,7 @@ resource "aws_instance" "my-ec2" {
   associate_public_ip_address = true
   tags = merge(local.common_tags, var.extra_tags, {
     Name = "${local.name_prefix}-server"
-    # LockTest = "true" #lock demo
+    # LockTest = "true" # lock demo
   })
 }
 
