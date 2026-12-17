@@ -2,7 +2,7 @@
 
 ## Local vs remote state
 
-![snapshot](images/localvstate.jpg)
+![snapshot](images/localvstate.png)
 
 ## Task 1: Inspect state
 
