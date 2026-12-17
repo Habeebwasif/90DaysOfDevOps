@@ -6,9 +6,6 @@
 
 ## Task 1: Inspect state
 
-![snapshot](images/img1.png)
-![snapshot](images/img2.png)
-![snapshot](images/img3.png)
 ![snapshot](images/img4.png)
 
 **How many resources does Terraform track?**
