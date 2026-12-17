@@ -164,7 +164,7 @@ resource "aws_s3_bucket" "s3-bucket" {
   })
 }
 
-#manual bucket import
+# manual bucket import
 
 resource "aws_s3_bucket" "logs_bucket" {
   bucket = "terraweek-import-test-manualbucket"
