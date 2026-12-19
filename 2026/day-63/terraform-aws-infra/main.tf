@@ -147,7 +147,7 @@ resource "aws_instance" "my-ec2" {
   associate_public_ip_address = true
   tags = merge(local.common_tags, var.extra_tags, {
     Name = "${local.name_prefix}-server"
-    # LockTest = "true" #lock demo
+    # LockTest = "true" # lock demo
   })
 }
 
@@ -164,7 +164,7 @@ resource "aws_s3_bucket" "s3-bucket" {
   })
 }
 
-#manual bucket import
+# manual bucket import
 
 resource "aws_s3_bucket" "logs_bucket" {
   bucket = "terraweek-import-test-manualbucket"
