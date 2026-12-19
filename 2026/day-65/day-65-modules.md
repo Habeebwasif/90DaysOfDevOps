@@ -207,18 +207,19 @@ First apply (with my hand-written VPC from Day 62): 8 resources created.
 
 ![snapshot](images/img5.png)
 
+![snapshot](images/img6.png)
+
 ---
 
 ## Task 5: Registry VPC module
 
 After swapping my VPC for the registry module:
 
-![snapshot](images/img6.png)
 ![snapshot](images/img7.png)
 
-Both instances now use `terraweek-web-sg`:
-
 ![snapshot](images/img8.png)
+
+Both instances now use `terraweek-web-sg`:
 
 ![snapshot](images/img9.png)
 
@@ -231,6 +232,8 @@ Both instances now use `terraweek-web-sg`:
 **Q: Where does Terraform download registry modules?**
 
 > Into `.terraform/modules/`. The `vpc` folder holds the module code, and `modules.json` records each module's source and version (mine resolved to `5.21.0`).
+
+![snapshot](images/img10.png)
 
 ---
 
@@ -247,8 +250,6 @@ Both instances now use `terraweek-web-sg`:
 I ran `terraform init -upgrade` and then `terraform plan`. The result was **No changes**, because 5.21.0 is still the newest 5.x release. I kept the exact version `5.21.0` as the final value.
 
 **`terraform state list`** shows each resource with its module prefix: `module.vpc.`, `module.web_sg.`, `module.web_server.`, `module.api_server.`. The two servers have the same resource name, and only the prefix tells them apart.
-
-![snapshot](images/img10.png)
 
 ![snapshot](images/img11.png)
 
