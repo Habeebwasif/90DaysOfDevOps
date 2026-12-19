@@ -6,23 +6,6 @@ Today I wrote my own EC2 and security group modules, called the EC2 module twice
 
 ## Task 1: Module structure
 
-```
-terraform-modules/
-├── main.tf
-├── variables.tf
-├── outputs.tf
-├── providers.tf
-└── modules/
-    ├── ec2-instance/
-    │   ├── main.tf
-    │   ├── variables.tf
-    │   └── outputs.tf
-    └── security-group/
-        ├── main.tf
-        ├── variables.tf
-        └── outputs.tf
-```
-
 ![snapshot](images/img1.png)
 
 **Q: What is the difference between a root module and a child module?**
