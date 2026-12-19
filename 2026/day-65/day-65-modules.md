@@ -220,6 +220,8 @@ Both instances now use `terraweek-web-sg`:
 
 ![snapshot](images/img8.png)
 
+![snapshot](images/img9.png)
+
 **Q: How many resources did the VPC module create vs my hand-written VPC?**
 
 > The registry module created **17** resources. My hand-written VPC from Day 62 had **5** (VPC, subnet, internet gateway, route table, association).
@@ -229,8 +231,6 @@ Both instances now use `terraweek-web-sg`:
 **Q: Where does Terraform download registry modules?**
 
 > Into `.terraform/modules/`. The `vpc` folder holds the module code, and `modules.json` records each module's source and version (mine resolved to `5.21.0`).
-
-![snapshot](images/img9.png)
 
 ---
 
