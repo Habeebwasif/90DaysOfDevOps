@@ -1,4 +1,4 @@
-# ec2-instance module
+# EC2-instance module
 
 Creates one EC2 instance. The Name tag is merged with any extra tags.
 
@@ -7,7 +7,7 @@ Creates one EC2 instance. The Name tag is merged with any extra tags.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | ami_id | string | - | AMI ID |
-| instance_type | string | t2.micro | Instance type |
+| instance_type | string | t3.micro | Instance type |
 | subnet_id | string | - | Subnet to launch in |
 | security_group_ids | list(string) | - | Security groups to attach |
 | instance_name | string | - | Value for the Name tag |
