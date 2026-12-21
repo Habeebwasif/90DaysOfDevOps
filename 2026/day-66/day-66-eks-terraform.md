@@ -41,7 +41,9 @@ Terraform created **60 resources**.
 
 ### Connect kubectl
 
-![snapshot](images/img5.png)
+```hcl
+aws eks update-kubeconfig --name terraweek-eks --region us-west-1
+```
 
 ![snapshot](images/img6.png)
 
