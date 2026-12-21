@@ -6,23 +6,6 @@ Today I wrote my own EC2 and security group modules, called the EC2 module twice
 
 ## Task 1: Module structure
 
-```
-terraform-modules/
-├── main.tf
-├── variables.tf
-├── outputs.tf
-├── providers.tf
-└── modules/
-    ├── ec2-instance/
-    │   ├── main.tf
-    │   ├── variables.tf
-    │   └── outputs.tf
-    └── security-group/
-        ├── main.tf
-        ├── variables.tf
-        └── outputs.tf
-```
-
 ![snapshot](images/img1.png)
 
 **Q: What is the difference between a root module and a child module?**
@@ -224,18 +207,21 @@ First apply (with my hand-written VPC from Day 62): 8 resources created.
 
 ![snapshot](images/img5.png)
 
+![snapshot](images/img6.png)
+
 ---
 
 ## Task 5: Registry VPC module
 
 After swapping my VPC for the registry module:
 
-![snapshot](images/img6.png)
 ![snapshot](images/img7.png)
+
+![snapshot](images/img8.png)
 
 Both instances now use `terraweek-web-sg`:
 
-![snapshot](images/img8.png)
+![snapshot](images/img9.png)
 
 **Q: How many resources did the VPC module create vs my hand-written VPC?**
 
@@ -247,7 +233,7 @@ Both instances now use `terraweek-web-sg`:
 
 > Into `.terraform/modules/`. The `vpc` folder holds the module code, and `modules.json` records each module's source and version (mine resolved to `5.21.0`).
 
-![snapshot](images/img9.png)
+![snapshot](images/img10.png)
 
 ---
 
@@ -264,8 +250,6 @@ Both instances now use `terraweek-web-sg`:
 I ran `terraform init -upgrade` and then `terraform plan`. The result was **No changes**, because 5.21.0 is still the newest 5.x release. I kept the exact version `5.21.0` as the final value.
 
 **`terraform state list`** shows each resource with its module prefix: `module.vpc.`, `module.web_sg.`, `module.web_server.`, `module.api_server.`. The two servers have the same resource name, and only the prefix tells them apart.
-
-![snapshot](images/img10.png)
 
 ![snapshot](images/img11.png)
 
